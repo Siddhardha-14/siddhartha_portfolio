@@ -208,17 +208,157 @@ i[class*="fa-"],
   font-weight: 600;
 }
 
-/* AOS Animation Triggers */
+/* ── Framer Motion-Inspired Animation System ──────────────────── */
+
+/* Base state: all animatable elements start hidden */
 [data-aos] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
+  filter: blur(4px);
 }
 
+/* Directional variants — set via data-aos="slide-left" etc. */
+[data-aos="slide-left"] {
+  transform: translateX(-48px);
+}
+
+[data-aos="slide-right"] {
+  transform: translateX(48px);
+}
+
+[data-aos="scale-up"] {
+  transform: scale(0.92);
+}
+
+[data-aos="fade"] {
+  transform: none;
+}
+
+/* Visible (animated-in) state — spring physics feel */
 .aos-visible {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: translateY(0) translateX(0) scale(1) !important;
+  filter: blur(0) !important;
+}
+
+/* Project card entrance: slide from alternate directions */
+.project-showcase-card[data-aos] {
+  transform: translateX(-40px) translateY(20px);
+  transition:
+    opacity 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s var(--ease-smooth),
+    border-color 0.4s ease;
+}
+
+.project-showcase-card.reverse[data-aos] {
+  transform: translateX(40px) translateY(20px);
+}
+
+/* Stagger children inside visible cards */
+.aos-visible .project-title-area,
+.aos-visible .project-role-meta,
+.aos-visible .project-tech-tags,
+.aos-visible .project-summary,
+.aos-visible .project-problem-solution,
+.aos-visible .project-actions-row {
+  animation: staggerFadeUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.aos-visible .project-title-area { animation-delay: 0.08s; }
+.aos-visible .project-role-meta { animation-delay: 0.14s; }
+.aos-visible .project-tech-tags { animation-delay: 0.20s; }
+.aos-visible .project-summary { animation-delay: 0.26s; }
+.aos-visible .project-problem-solution { animation-delay: 0.32s; }
+.aos-visible .project-actions-row { animation-delay: 0.38s; }
+
+@keyframes staggerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section header spring entrance */
+.section-tag,
+.section-title {
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Tech chip stagger on card hover */
+.project-tech-tags .tech-chip {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-showcase-card:hover .tech-chip {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(22, 48, 36, 0.06);
+}
+
+.project-showcase-card:hover .tech-chip:nth-child(1) { transition-delay: 0s; }
+.project-showcase-card:hover .tech-chip:nth-child(2) { transition-delay: 0.03s; }
+.project-showcase-card:hover .tech-chip:nth-child(3) { transition-delay: 0.04s; }
+.project-showcase-card:hover .tech-chip:nth-child(4) { transition-delay: 0.06s; }
+.project-showcase-card:hover .tech-chip:nth-child(5) { transition-delay: 0.08s; }
+
+/* Badge micro-bounce on hover */
+.project-category-badge {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.project-showcase-card:hover .project-category-badge {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Button spring hover */
+.btn-project-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(22, 48, 36, 0.18);
+}
+
+.btn-project-outline:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 18px rgba(22, 48, 36, 0.1);
+}
+
+.btn-project-primary:active,
+.btn-project-outline:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* Filter button spring press */
+.filter-btn:active {
+  transform: scale(0.95);
+}
+
+/* Reduced motion: respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos],
+  .project-showcase-card,
+  .filter-btn,
+  .btn-project-primary,
+  .btn-project-outline,
+  .tech-chip,
+  .project-category-badge {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  [data-aos] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 /* ── 4. FLOATING PILL NAVBAR ──────────────────────────────────── */
@@ -1306,7 +1446,7 @@ i[class*="fa-"],
   padding: 32px;
   position: relative;
   overflow: hidden;
-  transition: all 0.4s var(--ease-smooth);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.4s var(--ease-smooth);
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
@@ -1381,7 +1521,7 @@ i[class*="fa-"],
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--c-text-secondary);
-  transition: all 0.3s var(--ease-smooth);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .skill-pill i { font-size: 1rem; color: var(--c-text-muted); }
@@ -1701,7 +1841,7 @@ i[class*="fa-"],
   border-radius: var(--radius-full);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.25s var(--ease-smooth);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, color 0.25s ease;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(22, 48, 36, 0.04);
 }
@@ -1747,7 +1887,7 @@ i[class*="fa-"],
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), border-color 0.4s;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s var(--ease-smooth), border-color 0.4s ease, opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-showcase-card.reverse {
@@ -1763,19 +1903,25 @@ i[class*="fa-"],
 }
 
 .project-showcase-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(229, 164, 59, 0.15);
   border-color: rgba(229, 164, 59, 0.35);
 }
 
+.project-showcase-card:hover .project-preview-side {
+  background-size: 108%;
+}
+
 .project-preview-side {
-  background-size: cover;
+  background-size: 102%;
   background-position: center center;
   position: relative;
   min-height: 380px;
   display: flex;
   align-items: flex-start;
   padding: 24px;
+  overflow: hidden;
+  transition: background-size 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-preview-side::after {
@@ -3422,7 +3568,7 @@ i[class*="fa-"],
   border-radius: 28px;
   padding: 44px 48px;
   box-shadow: 0 16px 44px -8px rgba(22, 48, 36, 0.08);
-  transition: border-top-color 0.35s ease, box-shadow 0.3s ease;
+  transition: border-top-color 0.35s ease, box-shadow 0.3s ease, opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .process-card-header {

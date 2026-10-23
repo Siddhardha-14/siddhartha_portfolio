@@ -39,3 +39,13 @@
 - [x] Restored Node.js static & Resend API server (`server.js`) with clean URLs and direct root hosting
 - [x] Configured `vercel.json` with static zero-build deployment (`outputDirectory: "."`)
 - [x] Tested with browser subagent across all sections with 0 console errors and 0 warnings
+
+## Phase 7: Project Showcase Streamlining & Framer Motion Spring Polish `[COMPLETED]`
+- [x] Removed deprecated "Vehicle Bay" project from `#projects` in `index.html`
+- [x] Restructured project list to 6 high-impact showcases with strictly alternating layout alignment (`reverse` alternation)
+- [x] Implemented Framer Motion-inspired spring physics and easing (`cubic-bezier(0.34, 1.56, 0.64, 1)`) across project cards, buttons, badges, and tech chips
+- [x] Implemented progressive spring stagger delays for scroll entrance animations in `script.js`
+- [x] Added dynamic layout alignment consistency in `script.js` filter tabs (visible cards dynamically maintain alternating Left-Right layout across all category filters)
+- [x] Added viewport-based parallax background scroll shift for project preview images
+- [x] Added AnimatePresence-style smooth cross-fade + micro-slide to Double Diamond process stepper card switching
+- [x] Verified via browser subagent with 0 console errors and 0 warnings

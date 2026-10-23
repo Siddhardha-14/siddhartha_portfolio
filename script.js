@@ -156,22 +156,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ── 4. SCROLL ANIMATIONS (AOS OBSERVER) ────────────────────────
+  // ── 4. SCROLL ANIMATIONS (FRAMER MOTION-INSPIRED OBSERVER) ─────
   const aosElements = document.querySelectorAll('[data-aos]');
   const aosObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        // Stagger sibling items
+        // Stagger sibling items with spring-feel delays
         const siblings = [...entry.target.parentElement.children].filter(el => el.hasAttribute('data-aos'));
         const idx = siblings.indexOf(entry.target);
-        entry.target.style.transitionDelay = `${idx * 0.08}s`;
+        // Progressive stagger: first items appear faster, later ones have longer gaps
+        const staggerDelay = idx * 0.10 + (idx > 2 ? (idx - 2) * 0.03 : 0);
+        entry.target.style.transitionDelay = `${staggerDelay}s`;
         entry.target.classList.add('aos-visible');
         aosObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
 
   aosElements.forEach((el) => aosObserver.observe(el));
+
+  // ── 4b. PARALLAX SCROLL EFFECT FOR PROJECT IMAGES ──────────────
+  const parallaxProjectCards = document.querySelectorAll('.project-showcase-card');
+  let parallaxTicking = false;
+
+  function updateParallax() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const viewportH = window.innerHeight;
+
+    parallaxProjectCards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.bottom < -100 || rect.top > viewportH + 100) return;
+
+      const previewSide = card.querySelector('.project-preview-side');
+      if (!previewSide) return;
+
+      const cardCenter = rect.top + rect.height / 2;
+      const viewportCenter = viewportH / 2;
+      const offset = (cardCenter - viewportCenter) / viewportH;
+      const bgOffset = 50 + offset * 8; // subtle 42% to 58% range
+      previewSide.style.backgroundPosition = `center ${bgOffset}%`;
+    });
+
+    parallaxTicking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!parallaxTicking) {
+      requestAnimationFrame(updateParallax);
+      parallaxTicking = true;
+    }
+  }, { passive: true });
 
   // ── 5. STATS COUNTER ANIMATION ────────────────────────────────
   const statCounters = document.querySelectorAll('.stat-counter');
@@ -351,38 +385,46 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // 3. Update Card Content
+    // 3. Update Card Content with Framer Motion AnimatePresence-style transition
     if (processCardDisplay) {
-      processCardDisplay.style.borderTop = `4px solid ${phase.accent}`;
-    }
-    if (processIconSquare) {
-      processIconSquare.style.background = phase.accentLight;
-      processIconSquare.style.borderColor = phase.accentBorder;
-      processIconSquare.style.color = phase.accent;
-    }
-    if (processIcon) {
-      processIcon.className = `fa-solid ${phase.icon}`;
-    }
-    if (processPhaseTag) {
-      processPhaseTag.textContent = phase.tag;
-      processPhaseTag.style.color = phase.accent;
-    }
-    if (processPhaseTitle) {
-      processPhaseTitle.textContent = phase.title;
-    }
-    if (processPhaseDesc) {
-      processPhaseDesc.textContent = phase.description;
-    }
-    if (processToolsChips) {
-      processToolsChips.innerHTML = phase.tools
-        .map(t => `<span class="process-tool-chip">${t}</span>`)
-        .join('');
-    }
-    if (processOutcomeSparkle) {
-      processOutcomeSparkle.style.color = phase.accent;
-    }
-    if (processOutcomeText) {
-      processOutcomeText.textContent = phase.outcome;
+      processCardDisplay.style.opacity = '0.3';
+      processCardDisplay.style.transform = 'translateY(6px)';
+
+      setTimeout(() => {
+        processCardDisplay.style.borderTop = `4px solid ${phase.accent}`;
+        if (processIconSquare) {
+          processIconSquare.style.background = phase.accentLight;
+          processIconSquare.style.borderColor = phase.accentBorder;
+          processIconSquare.style.color = phase.accent;
+        }
+        if (processIcon) {
+          processIcon.className = `fa-solid ${phase.icon}`;
+        }
+        if (processPhaseTag) {
+          processPhaseTag.textContent = phase.tag;
+          processPhaseTag.style.color = phase.accent;
+        }
+        if (processPhaseTitle) {
+          processPhaseTitle.textContent = phase.title;
+        }
+        if (processPhaseDesc) {
+          processPhaseDesc.textContent = phase.description;
+        }
+        if (processToolsChips) {
+          processToolsChips.innerHTML = phase.tools
+            .map(t => `<span class="process-tool-chip">${t}</span>`)
+            .join('');
+        }
+        if (processOutcomeSparkle) {
+          processOutcomeSparkle.style.color = phase.accent;
+        }
+        if (processOutcomeText) {
+          processOutcomeText.textContent = phase.outcome;
+        }
+
+        processCardDisplay.style.opacity = '1';
+        processCardDisplay.style.transform = 'translateY(0)';
+      }, 120);
     }
 
     // 4. Update Dot Buttons
@@ -419,9 +461,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ── 7. PROJECT FILTER TABS ────────────────────────────────────
+  // ── 7. PROJECT FILTER TABS (FRAMER MOTION SPRING & ALIGNMENT CONSISTENCY) ──
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-showcase-card');
+  const allProjectCards = document.querySelectorAll('.project-showcase-card');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -430,20 +472,42 @@ document.addEventListener('DOMContentLoaded', () => {
       filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
-      projectCards.forEach((card) => {
+      let visibleIndex = 0;
+
+      allProjectCards.forEach((card) => {
         const category = card.getAttribute('data-category');
-        if (filterValue === 'all' || category === filterValue) {
+        const isMatch = filterValue === 'all' || category === filterValue;
+
+        if (isMatch) {
+          // Dynamic alignment consistency:
+          // Strictly alternate visible cards so portfolio maintains perfect Left-Right rhythm
+          if (visibleIndex % 2 === 1) {
+            card.classList.add('reverse');
+          } else {
+            card.classList.remove('reverse');
+          }
+
+          // Staggered spring entrance
+          const delay = visibleIndex * 0.08;
+          card.style.transition = `opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}s`;
           card.style.display = 'grid';
-          setTimeout(() => {
+
+          // Force reflow
+          void card.offsetHeight;
+
+          requestAnimationFrame(() => {
             card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 10);
+            card.style.transform = 'translateY(0) scale(1)';
+          });
+          visibleIndex++;
         } else {
+          // Smooth exit
+          card.style.transition = 'opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
           card.style.opacity = '0';
-          card.style.transform = 'translateY(15px)';
+          card.style.transform = 'translateY(12px) scale(0.97)';
           setTimeout(() => {
             card.style.display = 'none';
-          }, 250);
+          }, 260);
         }
       });
     });

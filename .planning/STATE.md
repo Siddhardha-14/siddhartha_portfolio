@@ -1,7 +1,7 @@
 # Session State & Living Memory
 
-**Last Updated:** October 23, 2026  
-**Current Phase:** Phase 7 (Showcase Streamlining & Framer Motion Polish) Completed  
+**Last Updated:** December 11, 2026  
+**Current Phase:** Phase 7 (Showcase Streamlining & Framer Motion Polish) + PeoplePulse HRMS Link/Year Update  
 **Active Milestone:** `v1.2.0-framer-spring`
 
 ---
@@ -26,6 +26,7 @@
 7. Added viewport-based parallax background scroll shift for project preview cards.
 8. Added AnimatePresence-style smooth cross-fade + micro-slide transition when switching Double Diamond process stepper phases.
 9. Verified through automated browser subagent with 0 console errors, 0 warnings, and 60fps responsive performance.
+10. Updated `PeoplePulse HRMS` project card in `index.html` (`Infotact Solutions · 2024` -> `2025` and replaced Figma prototype `href` with the new prototype URL); `npm run lint` and `npm run build` passed.
 
 ---
 

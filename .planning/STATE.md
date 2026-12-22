@@ -1,7 +1,7 @@
 # Session State & Living Memory
 
-**Last Updated:** December 11, 2026  
-**Current Phase:** Phase 7 (Showcase Streamlining & Framer Motion Polish) + PeoplePulse HRMS Link/Year Update  
+**Last Updated:** December 22, 2026  
+**Current Phase:** Phase 7 (Showcase Streamlining & Framer Motion Polish) + KhataFlow Fintech Case Study Integration  
 **Active Milestone:** `v1.2.0-framer-spring`
 
 ---
@@ -27,6 +27,8 @@
 8. Added AnimatePresence-style smooth cross-fade + micro-slide transition when switching Double Diamond process stepper phases.
 9. Verified through automated browser subagent with 0 console errors, 0 warnings, and 60fps responsive performance.
 10. Updated `PeoplePulse HRMS` project card in `index.html` (`Infotact Solutions · 2024` -> `2025` and replaced Figma prototype `href` with the new prototype URL); `npm run lint` and `npm run build` passed.
+11. Removed `Smartwatch Bus Booking` (Wear OS Figma) project card from `#projects` in `index.html` and re-aligned the 5 remaining project cards to maintain strictly alternating left-right layout rhythm.
+12. Added **KhataFlow** (`2026` Fintech & Desktop UI case study) as Featured Project #1 in `index.html` with `View Prototype` (Figma link) and `View Case Study` (`khataflow.html`), generated studio thumbnail `assets/khataflow.png` from `Mokker.pdf`, extracted high-res mockups (`assets/khataflow-invoices.jpg`, `assets/khataflow-mismatch.jpg`), built dedicated `khataflow.html` case study page, and re-aligned all 6 project cards with strictly alternating layout rhythm.
 
 ---
 
